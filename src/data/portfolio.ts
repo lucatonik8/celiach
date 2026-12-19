@@ -1,5 +1,7 @@
 export type Look = {
   title: string;
+  /** Clave interna para fotos y plantilla cuando el título se repite (si no, se usa el título). */
+  key?: string;
   kind: 'Editorial' | 'Campaña' | 'Videoclip' | 'Tour';
   meta: [string, string][];
   published?: { text: string; url?: string };
@@ -246,6 +248,18 @@ export const looks: Look[] = [
       ['Fotógrafo/a', 'Celia Luengo @celiachx'],
       ['Modelo/s', 'Oliver Villamea @olivervillamea'],
       ['Fecha', '2026'],
+    ],
+  },
+  {
+    title: 'Lucía',
+    key: 'Lucía II',
+    kind: 'Editorial',
+    meta: [
+      ['Proyecto', 'Editorial ‘‘LUCÍA’’'],
+      ['Rol', 'Estilista y fotógrafa'],
+      ['Fotógrafo/a', 'Celia Luengo @celiachx'],
+      ['Modelo/s', 'Lucía García @luciaagarciia'],
+      // Fecha pendiente: no viene en el WeTransfer
     ],
   },
   {

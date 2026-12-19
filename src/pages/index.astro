@@ -26,10 +26,11 @@ const items = await Promise.all(
   looks.map(async (look, i) => {
     const n = i + 1;
     const ownSrc = ownFor(n);
-    const mediaSrc = mediaFor(look.title);
+    const key = look.key ?? look.title;
+    const mediaSrc = mediaFor(key);
     const yt = ytId(look.video);
     const auto = yt ? 'clip' : mediaSrc.length >= 10 ? 'hs' : mediaSrc.length ? 'spread' : alt++ % 2 ? 'paper' : 'card';
-    const tpl = forced[look.title] ?? auto;
+    const tpl = (look.key ? undefined : forced[look.title]) ?? auto;
     const thumbSrc = yt ? ytThumb(yt) : undefined;
     return {
       look,
@@ -37,7 +38,7 @@ const items = await Promise.all(
       nn: pad(n),
       tpl,
       yt,
-      ex: extraFor(look.title),
+      ex: extraFor(key),
       year: look.meta.find(([k]) => k === 'Fecha')?.[1],
       own: await Promise.all(ownSrc.map(toPic)),
       media: await Promise.all(mediaSrc.map(toPic)),
@@ -48,7 +49,7 @@ const items = await Promise.all(
 
 // Portada: marco de miniaturas alrededor de la firma (ref. pop-up)
 const heroPics = [
-  ...items.map((it) => ({ src: it.own[0].src, n: it.nn })),
+  ...items.map((it) => ({ src: (it.own[0] ?? it.media[0]).src, n: it.nn })),
   ...items.filter((it) => it.media.length).map((it) => ({ src: it.media[1]?.src ?? it.media[0].src, n: it.nn })),
 ];
 const perim = (n: number, [x0, x1, y0, y1]: number[], ax: number, ay: number) =>
@@ -176,7 +177,7 @@ const firstSmall = (it: (typeof items)[number]) => it.own[0] ?? it.media[0];
       {items.map((it) => {
         const { look, nn, tpl } = it;
         const allPics = [...it.own, ...it.media];
-        const credit = it.ex && (
+        const credit = it.ex?.url && (
           <a class="credit" href={it.ex.url} target="_blank" rel="noopener">Fotos vía {it.ex.source} ↗</a>
         );
         return (

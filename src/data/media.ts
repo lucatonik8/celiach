@@ -1,6 +1,7 @@
 import type { ImageMetadata } from 'astro';
 
-// Fotos públicas de cada proyecto, descargadas de la publicación original (ver `source`).
+// Fotos de cada proyecto: las publicadas, descargadas de la publicación original (ver `source`),
+// y las de sesiones propias de Celia (sin `source`).
 const all = import.meta.glob<{ default: ImageMetadata }>('../assets/media/*/*.{jpg,webp}', { eager: true });
 
 const byDir = (dir: string) =>
@@ -9,7 +10,7 @@ const byDir = (dir: string) =>
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([, m]) => m.default);
 
-export type Extra = { dir: string; source: string; url: string };
+export type Extra = { dir: string; source?: string; url?: string };
 
 const extras: Record<string, Extra> = {
   AmadecaZa: { dir: 'amadecaza', source: 'Folie Magazine', url: 'https://www.folie.es/post/editorial-amadecaza' },
@@ -18,6 +19,8 @@ const extras: Record<string, Extra> = {
   Deleusse: { dir: 'deleusse', source: 'FUCKING YOUNG!', url: 'https://fuckingyoung.es/deleusse/' },
   'Tiago PZK — Ser y estar, no parecer': { dir: 'tiago', source: 'ACERO Magazine', url: 'https://acero.metalmagazine.eu/post/tiago-pzk-acero-vol-11' },
   'L0rna — El peso de ser tan joven y molar tanto': { dir: 'l0rna', source: 'ACERO Magazine', url: 'https://acero.metalmagazine.eu/post/l0rna-acero-vol-11' },
+  Oliver: { dir: 'oliver' }, // sesión propia, fotos de Celia (WeTransfer, 16-dic-2026)
+  'Lucía II': { dir: 'lucia2' }, // segunda sesión con Lucía, fotos de Celia (WeTransfer, 16-dic-2026)
 };
 
 export const extraFor = (title: string) => extras[title];
